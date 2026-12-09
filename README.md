@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meeting Room Booking Manager - Frontend
 
-## Getting Started
+Next.js frontend for browsing meeting rooms and managing bookings.
 
-First, run the development server:
+## Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create a `.env.local` file in the root of `assesment-frontend`:
+
+```env
+NEXT_PUBLIC_BACKEND_URL=http://localhost:5177/
+NEXT_PUBLIC_TIME_OUT_DURATION=30000
+```
+
+3. Run the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+App will be available at `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `NEXT_PUBLIC_BACKEND_URL` – Base URL of the `.NET` backend API (default: `http://localhost:5177/`).
+- `NEXT_PUBLIC_TIME_OUT_DURATION` – Axios request timeout in milliseconds (default: `30000`).
 
-## Learn More
+## Authentication
 
-To learn more about Next.js, take a look at the following resources:
+- Uses cookie-based auth (`AssesmentAuth` HttpOnly cookie) set by the backend on `POST /api/Auth/login`.
+- All API calls send cookies via `withCredentials: true`.
+- On login, the user's email is saved in `localStorage` (`auth_user_email`).
+- Protected routes (`/`, `/rooms`, `/bookings`) are guarded by both Next.js middleware (checks the `AssesmentAuth` cookie) and a client-side `AuthGuard` (checks `localStorage` email + `GET /api/Auth/me`).
+- Logging out clears both the cookie (`POST /api/Auth/logout`) and `localStorage`, then redirects to `/login`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Default Login
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Email:** `admin@assesment.lk`
+- **Password:** `Assesment@1234`
